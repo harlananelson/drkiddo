@@ -1,0 +1,20 @@
+# Paste this item under `entries:` in a thread file.
+# Duplicate the block for each new episode note. Newest dates sort first.
+- id: issue-slug-YYYY-MM-DD
+  date: 2026-12-28
+  podcast: american-thought-leaders
+  episode_title: "Episode title"
+  guest: "Guest name"
+  episode_date: 2026-12-28
+  links:
+    youtube: ""
+    spotify: ""
+    apple: ""
+    show: ""
+  timestamp: ""
+  claimed: "What was claimed"
+  notes: "Research notes and sources checked"
+  sources:
+    - title: "Source title"
+      url: "https://example.com/source"
+      note: "Why it matters"

@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+title: Issue threads
+---
+<section class="hero wrap">
+  <p class="eyebrow">Research notebook</p>
+  <h1>Issue threads from the shows I follow</h1>
+  <p class="lede">{{ site.description }} Each thread keeps the two extreme readings in the side columns and the most data-supported, verifiable position in the center.</p>
+</section>
+
+<section class="wrap filters" aria-label="Filter threads">
+  <div class="filter-group">
+    <h2>Shows</h2>
+    <div class="chip-row" data-filter-group="show">
+      <button type="button" class="chip is-active" data-filter-value="all">All shows</button>
+      {% for slug in threads | allShows %}
+        {% set podcast = podcasts | podcastBySlug(slug) %}
+        <button type="button" class="chip" data-filter-value="{{ slug }}">{{ podcast.title if podcast else slug }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="filter-group">
+    <h2>Tags</h2>
+    <div class="chip-row" data-filter-group="tag">
+      <button type="button" class="chip is-active" data-filter-value="all">All tags</button>
+      {% for tag in threads | allTags %}
+        <button type="button" class="chip" data-filter-value="{{ tag }}">{{ tag }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="filter-status" data-filter-status>{{ threads.length }} thread{% if threads.length != 1 %}s{% endif %}</p>
+</section>
+
+<section class="wrap thread-list" data-thread-list>
+  {% for thread in threads %}
+    <article class="thread-card" data-shows="{{ thread.shows | join(' ') }}" data-tags="{{ thread.tags | join(' ') }}">
+      <div class="thread-card-top">
+        {% if thread.example %}<p class="badge">Example / template</p>{% endif %}
+        <p class="meta">Updated {{ thread.updated | formatDate }}</p>
+      </div>
+      <h2><a href="{{ ('/threads/' + thread.slug + '/') | url }}">{{ thread.title }}</a></h2>
+      <p>{{ thread.summary }}</p>
+      <p class="meta">Shows: {{ (thread.shows | showTitles(podcasts)) | join(", ") }}</p>
+      <ul class="tag-list">
+        {% for tag in thread.tags %}
+          <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  {% else %}
+    <p>No threads yet. Add a Markdown file in <code>content/threads/</code>.</p>
+  {% endfor %}
+  <p class="empty-filter" data-empty-filter hidden>No threads match those filters.</p>
+</section>

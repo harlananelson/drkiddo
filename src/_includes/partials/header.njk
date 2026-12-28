@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | url }}">
+      <span class="brand-name">{{ site.title }}</span>
+      <span class="brand-domain">{{ site.domain }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="{{ '/' | url }}" {% if page.url == "/" or "/threads/" in page.url %}aria-current="page"{% endif %}>Threads</a>
+      <a href="{{ '/podcasts/' | url }}" {% if "/podcasts/" in page.url %}aria-current="page"{% endif %}>Podcasts</a>
+    </nav>
+  </div>
+</header>

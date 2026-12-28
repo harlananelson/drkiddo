@@ -1,0 +1,10 @@
+{% set links = entry.links or {} %}
+<ul class="episode-links">
+  {% if links.youtube | hasUrl %}<li><a href="{{ links.youtube }}">YouTube</a></li>{% endif %}
+  {% if links.spotify | hasUrl %}<li><a href="{{ links.spotify }}">Spotify</a></li>{% endif %}
+  {% if links.apple | hasUrl %}<li><a href="{{ links.apple }}">Apple Podcasts</a></li>{% endif %}
+  {% if links.show | hasUrl %}<li><a href="{{ links.show }}">Show page</a></li>{% endif %}
+  {% if not (links.youtube | hasUrl or links.spotify | hasUrl or links.apple | hasUrl or links.show | hasUrl) %}
+    <li class="muted">Episode links not added yet</li>
+  {% endif %}
+</ul>
