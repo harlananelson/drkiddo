@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Podcasts
+permalink: /podcasts/
+---
+<section class="hero wrap">
+  <p class="eyebrow">Shows</p>
+  <h1>Podcasts linked to issue threads</h1>
+  <p class="lede">These pages list episodes that appear in a thread log. They are not a complete catalog of every episode.</p>
+</section>
+
+<section class="wrap podcast-grid">
+  {% for podcast in podcasts %}
+    {% set episodes = threads | episodesForShow(podcast.slug) %}
+    <article class="podcast-card">
+      <h2><a href="{{ ('/podcasts/' + podcast.slug + '/') | url }}">{{ podcast.title }}</a></h2>
+      <p class="meta">Hosted by {{ podcast.host }}{% if podcast.publisher %} · {{ podcast.publisher }}{% endif %}</p>
+      <p>{{ podcast.summary }}</p>
+      <p class="meta">{{ episodes.length }} linked episode{% if episodes.length != 1 %}s{% endif %}</p>
+    </article>
+  {% endfor %}
+</section>

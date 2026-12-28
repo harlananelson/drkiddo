@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: podcasts
+  size: 1
+  alias: podcast
+permalink: "/podcasts/{{ podcast.slug }}/"
+eleventyComputed:
+  title: "{{ podcast.title }}"
+  description: "{{ podcast.summary }}"
+---
+{% set episodes = threads | episodesForShow(podcast.slug) %}
+<section class="hero wrap">
+  <p class="eyebrow"><a href="{{ '/podcasts/' | url }}">Podcasts</a></p>
+  <h1>{{ podcast.title }}</h1>
+  <p class="lede">{{ podcast.summary }}</p>
+  <p class="meta">Hosted by {{ podcast.host }}{% if podcast.publisher %} · {{ podcast.publisher }}{% endif %}</p>
+  <ul class="episode-links">
+    {% if podcast.links.site | hasUrl %}<li><a href="{{ podcast.links.site }}">Show site</a></li>{% endif %}
+    {% if podcast.links.video | hasUrl %}<li><a href="{{ podcast.links.video }}">Video archive</a></li>{% endif %}
+    {% if podcast.links.youtube | hasUrl %}<li><a href="{{ podcast.links.youtube }}">YouTube</a></li>{% endif %}
+    {% if podcast.links.spotify | hasUrl %}<li><a href="{{ podcast.links.spotify }}">Spotify</a></li>{% endif %}
+    {% if podcast.links.apple | hasUrl %}<li><a href="{{ podcast.links.apple }}">Apple Podcasts</a></li>{% endif %}
+  </ul>
+</section>
+
+<section class="wrap section-block">
+  <h2>Episodes linked to threads</h2>
+  <p class="muted">Only episodes recorded in an issue thread appear here.</p>
+  <ol class="episode-log">
+    {% for entry in episodes %}
+      <li class="episode-card">
+        {% if entry.threadExample %}<p class="badge">Example / template</p>{% endif %}
+        <p class="meta">{{ (entry.episode_date or entry.date) | formatDate }}{% if entry.timestamp %} · {{ entry.timestamp }}{% endif %}</p>
+        <h3>{{ entry.episode_title or "Untitled episode" }}</h3>
+        {% if entry.guest %}<p>Guest: {{ entry.guest }}</p>{% endif %}
+        <p>Thread: <a href="{{ ('/threads/' + entry.threadSlug + '/') | url }}">{{ entry.threadTitle }}</a></p>
+        {% include "partials/episode-links.njk" %}
+        <p>{{ entry.claimed }}</p>
+      </li>
+    {% else %}
+      <li>No thread entries cite this show yet.</li>
+    {% endfor %}
+  </ol>
+</section>

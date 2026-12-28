@@ -1,0 +1,14 @@
+{% if sources and sources.length %}
+  <ul class="source-list">
+    {% for source in sources %}
+      <li>
+        {% if source.url | hasUrl %}
+          <a href="{{ source.url }}">{{ source.title or source.url }}</a>
+        {% else %}
+          <span>{{ source.title or "Untitled source" }}</span>
+        {% endif %}
+        {% if source.note %}<span class="source-note">{{ source.note }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

@@ -1,0 +1,123 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: threads
+  size: 1
+  alias: thread
+permalink: "/threads/{{ thread.slug }}/"
+eleventyComputed:
+  title: "{{ thread.title }}"
+  description: "{{ thread.summary }}"
+---
+<article class="thread-page">
+  <header class="wrap thread-header">
+    <p class="eyebrow"><a href="{{ '/' | url }}">Issue threads</a></p>
+    {% if thread.example %}<p class="badge">Example / template — replace me</p>{% endif %}
+    <h1>{{ thread.title }}</h1>
+    <p class="lede">{{ thread.summary }}</p>
+    <p class="meta">Last updated {{ thread.updated | formatDate }} · {{ thread.entries.length }} log entr{% if thread.entries.length == 1 %}y{% else %}ies{% endif %}</p>
+    <p class="meta">Shows: {{ (thread.shows | showTitles(podcasts)) | join(", ") }}</p>
+    <ul class="tag-list">
+      {% for tag in thread.tags %}
+        <li>{{ tag }}</li>
+      {% endfor %}
+    </ul>
+  </header>
+
+  <section class="wrap debate" aria-label="Three views of the issue">
+    <div class="column column-side">
+      <p class="column-kicker">Left</p>
+      <h2>{{ thread.left.heading }}</h2>
+      {% if thread.left.summary %}<p>{{ thread.left.summary }}</p>{% endif %}
+      <ul class="claim-list">
+        {% for item in thread.left.claims %}
+          <li>
+            <p>{{ item.claim }}</p>
+            {% if item.who %}<p class="who">{{ item.who }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="column column-center">
+      <p class="column-kicker">Center · evidence</p>
+      <h2>{{ thread.center.heading }}</h2>
+      {% if thread.center.summary %}<p>{{ thread.center.summary }}</p>{% endif %}
+      {% if thread.center.position %}<div class="position">{{ thread.center.position | nl2br | safe }}</div>{% endif %}
+      <h3>Primary sources and data</h3>
+      {% set sources = thread.center.sources %}
+      {% include "partials/source-list.njk" %}
+      {% if not thread.center.sources.length %}
+        <p class="muted">No sources added yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="column column-side">
+      <p class="column-kicker">Right</p>
+      <h2>{{ thread.right.heading }}</h2>
+      {% if thread.right.summary %}<p>{{ thread.right.summary }}</p>{% endif %}
+      <ul class="claim-list">
+        {% for item in thread.right.claims %}
+          <li>
+            <p>{{ item.claim }}</p>
+            {% if item.who %}<p class="who">{{ item.who }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {% if thread.bodyHtml %}
+    <section class="wrap notes-block">
+      <h2>Thread notes</h2>
+      {{ thread.bodyHtml | safe }}
+    </section>
+  {% endif %}
+
+  <section class="wrap log-block">
+    <div class="log-toolbar">
+      <h2>Chronological log</h2>
+      <div class="log-actions">
+        <button type="button" class="text-button" data-expand-log>Expand all</button>
+        <button type="button" class="text-button" data-collapse-log>Collapse all</button>
+      </div>
+    </div>
+    <p class="muted">Newest entries first. Older notes stay collapsed so long threads remain readable.</p>
+    <ol class="timeline">
+      {% for entry in thread.entries %}
+        {% set podcast = podcasts | podcastBySlug(entry.podcast) %}
+        <li class="timeline-item">
+          <details class="entry" {% if loop.first %}open{% endif %}>
+            <summary>
+              <span class="entry-date">{{ entry.date | formatDate }}</span>
+              <span class="entry-title">{{ entry.episode_title or "Untitled episode" }}</span>
+              <span class="entry-show">{{ podcast.title if podcast else entry.podcast }}</span>
+            </summary>
+            <div class="entry-body">
+              <dl class="entry-meta">
+                <div><dt>Show</dt><dd>{% if podcast %}<a href="{{ ('/podcasts/' + podcast.slug + '/') | url }}">{{ podcast.title }}</a>{% else %}{{ entry.podcast }}{% endif %}</dd></div>
+                {% if entry.guest %}<div><dt>Guest</dt><dd>{{ entry.guest }}</dd></div>{% endif %}
+                {% if entry.episode_date %}<div><dt>Episode date</dt><dd>{{ entry.episode_date | formatDate }}</dd></div>{% endif %}
+                {% if entry.timestamp %}<div><dt>Timestamp</dt><dd>{{ entry.timestamp }}</dd></div>{% endif %}
+              </dl>
+              {% include "partials/episode-links.njk" %}
+              <h3>What was claimed</h3>
+              <p>{{ entry.claimed }}</p>
+              {% if entry.notes %}
+                <h3>Research notes</h3>
+                <div>{{ entry.notes | nl2br | safe }}</div>
+              {% endif %}
+              {% if entry.sources.length %}
+                <h3>Sources</h3>
+                {% set sources = entry.sources %}
+                {% include "partials/source-list.njk" %}
+              {% endif %}
+            </div>
+          </details>
+        </li>
+      {% else %}
+        <li>No log entries yet.</li>
+      {% endfor %}
+    </ol>
+  </section>
+</article>

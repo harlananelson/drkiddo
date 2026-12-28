@@ -1,2 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/**
+
+# Build output
+_site/
+
 # Local Netlify folder
 .netlify
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Env files
+.env
+.env.*
